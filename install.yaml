@@ -1,0 +1,8 @@
+name: pi
+
+# Files copied into the project's .ddev directory.
+project_files:
+  - config.pi.yaml
+  - commands/web/pi
+
+ddev_version_constraint: '>= v1.24.3'

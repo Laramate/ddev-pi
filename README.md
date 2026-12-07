@@ -1,0 +1,66 @@
+# ddev-pi
+
+DDEV add-on that installs the [pi coding agent](https://pi.dev) in the web container and adds a `ddev pi` command.
+
+What it does:
+
+- Installs pi and its extensions automatically after every `ddev start` / `ddev restart`, without any interactive prompts.
+- Marks the project folder (`/var/www/html`) as trusted, so pi does not ask after every container restart.
+- Adds `ddev pi`, which starts pi in the web container, in the folder that matches your current host folder.
+
+## Installation
+
+```bash
+ddev add-on get laramate/ddev-pi
+ddev restart
+```
+
+## Credentials
+
+API keys and providers are not part of the add-on or the project. Each developer keeps their pi config in their **global** DDEV homeadditions on the host:
+
+```
+~/.ddev/homeadditions/.pi/agent/auth.json
+~/.ddev/homeadditions/.pi/agent/models.json
+```
+
+DDEV copies `~/.ddev/homeadditions` into the home directory of every web container on start.
+
+## Usage
+
+```bash
+ddev pi            # start pi
+ddev pi --help     # arguments are passed through
+```
+
+## Configuration
+
+Default extensions:
+
+- `npm:pi-models-discovery`
+- `npm:pi-ask-user`
+- `npm:@mjasnikovs/pi-task`
+
+Override them per project (space-separated):
+
+```bash
+ddev config --web-environment-add="PI_PACKAGES=npm:pi-ask-user npm:pi-models-discovery"
+ddev restart
+```
+
+The installation log is written to `/tmp/pi-install.log` in the web container.
+
+## Security note
+
+Because the project folder is trusted automatically, pi loads project-local resources (`.pi/settings.json`, `.pi/extensions`, `.pi/skills`, `.agents/skills`, ...) without asking. Only use this add-on in repositories you trust.
+
+## Customizing
+
+All files carry a `#ddev-generated` marker. Remove that line from a file in your project's `.ddev` directory to keep your own version when the add-on is updated.
+
+## Removal
+
+```bash
+ddev add-on remove pi
+ddev restart
+```

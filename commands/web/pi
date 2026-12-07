@@ -1,0 +1,15 @@
+#!/usr/bin/env bash
+#ddev-generated
+
+## Description: Start the pi coding agent (https://pi.dev) inside the web container
+## Usage: pi [flags] [args]
+## Example: "ddev pi" or "ddev pi --help"
+## ExecRaw: true
+## HostWorkingDir: true
+
+if ! command -v pi >/dev/null 2>&1; then
+  echo "pi is not installed in the web container. Run 'ddev restart' and check /tmp/pi-install.log." >&2
+  exit 1
+fi
+
+exec pi "$@"
