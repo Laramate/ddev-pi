@@ -37,14 +37,13 @@ ddev pi --help     # arguments are passed through
 
 Default extensions:
 
-- `npm:pi-models-discovery`
 - `npm:pi-ask-user`
 - `npm:@mjasnikovs/pi-task`
 
 Override them per project (space-separated):
 
 ```bash
-ddev config --web-environment-add="PI_PACKAGES=npm:pi-ask-user npm:pi-models-discovery"
+ddev config --web-environment-add="PI_PACKAGES=npm:pi-ask-user npm:@mjasnikovs/pi-task"
 ddev restart
 ```
 

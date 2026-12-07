@@ -17,7 +17,7 @@ hooks:
   post-start:
     - exec: |
         export PATH="$HOME/.local/bin:$HOME/.pi/agent/bin:$PATH"
-        packages="${PI_PACKAGES:-npm:pi-models-discovery npm:pi-ask-user npm:@mjasnikovs/pi-task}"
+        packages="${PI_PACKAGES:-npm:pi-ask-user npm:@mjasnikovs/pi-task}"
         if ! command -v pi >/dev/null 2>&1; then
           echo "Installing pi (log: /tmp/pi-install.log)..."
           (
